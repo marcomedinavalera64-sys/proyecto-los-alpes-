@@ -6,5 +6,6 @@ __pycache__/
 datos/*.csv
 datos/*.json
 datos/*.pdf
+datos/*.db
 datos/*.bin
 datos/*.txt
