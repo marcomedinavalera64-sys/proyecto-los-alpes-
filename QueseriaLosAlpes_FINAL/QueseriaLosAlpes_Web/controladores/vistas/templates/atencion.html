@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="panel">
+  <div class="cabecera">
+    <h2>Cola de atención</h2>
+    {% if cola %}
+    <form method="post" action="{{ url_for('rutas.entregar') }}">
+      <button class="btn">Entregar siguiente</button>
+    </form>
+    {% endif %}
+  </div>
+  <p class="suave">El primero en llegar se entrega primero.</p>
+  <table>
+    <thead><tr><th>Turno</th><th>Código</th><th>Cliente</th><th>Producto</th><th>Kg</th></tr></thead>
+    <tbody>
+      {% for p in cola %}
+      <tr class="pendiente">
+        <td>{{ loop.index }}</td><td>{{ p.codigo }}</td><td>{{ p.cliente }}</td>
+        <td>{{ p.producto }}</td><td>{{ p.cantidad|kilos }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="suave">No hay pedidos pendientes.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
