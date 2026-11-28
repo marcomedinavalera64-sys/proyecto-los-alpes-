@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ titulo or 'Quesería Los Alpes' }} · Quesería Los Alpes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  {% if session.usuario %}
+  <header class="barra">
+    <div class="marca"><span class="queso">&#129472;</span> QUESERÍA LOS ALPES</div>
+    <nav>
+      <a href="{{ url_for('rutas.pedidos') }}">Pedidos</a>
+      <a href="{{ url_for('rutas.inventario') }}">Inventario</a>
+      <a href="{{ url_for('rutas.atencion') }}">Atención</a>
+      <a href="{{ url_for('rutas.auditoria') }}">Auditoría</a>
+      <a href="{{ url_for('rutas.usuarios') }}">Usuarios</a>
+      <a href="{{ url_for('rutas.reportes') }}">Reportes</a>
+    </nav>
+    <form method="post" action="{{ url_for('rutas.salir') }}" class="sesion">
+      <span>{{ session.usuario }}</span>
+      <button class="btn-sec">Salir</button>
+    </form>
+  </header>
+  {% endif %}
+  <main>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, texto in mensajes %}
+        <div class="aviso {{ categoria }}">{{ texto }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

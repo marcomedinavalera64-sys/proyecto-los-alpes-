@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h2>Usuarios</h2>
+  <table>
+    <thead><tr><th>Usuario</th><th>Creado</th></tr></thead>
+    <tbody>
+      {% for u in usuarios %}<tr><td>{{ u.usuario }}</td><td>{{ u.creado }}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="panel">
+  <h2>Agregar usuario</h2>
+  <form method="post" action="{{ url_for('rutas.usuarios') }}" class="formulario">
+    <label>Usuario nuevo <input name="usuario" maxlength="20" required></label>
+    <label>Contraseña <input name="clave" type="password" required></label>
+    <label>Repetir contraseña <input name="repetida" type="password" required></label>
+    <button class="btn">Agregar usuario</button>
+  </form>
+</section>
+{% endblock %}

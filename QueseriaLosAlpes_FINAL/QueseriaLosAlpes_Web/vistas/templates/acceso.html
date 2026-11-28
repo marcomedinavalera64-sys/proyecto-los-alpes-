@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="acceso panel">
+  <div class="queso-grande">&#129472;</div>
+  <h1>QUESERÍA LOS ALPES</h1>
+  <p class="suave">{{ titulo }}</p>
+  <form method="post" action="{{ url_for('rutas.configurar' if primera_vez else 'rutas.login') }}" class="formulario">
+    <label>Usuario <input name="usuario" maxlength="20" required autofocus></label>
+    <label>Contraseña <input name="clave" type="password" required></label>
+    {% if primera_vez %}
+    <label>Repetir contraseña <input name="repetida" type="password" required></label>
+    {% endif %}
+    <button class="btn btn-ancho">{{ 'Crear y entrar' if primera_vez else 'Ingresar' }}</button>
+  </form>
+</section>
+{% endblock %}
