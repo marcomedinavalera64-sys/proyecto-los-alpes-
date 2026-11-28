@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+
+datos/*.csv
+datos/*.json
+datos/*.pdf
+datos/*.db
+datos/*.bin
+datos/*.txt
