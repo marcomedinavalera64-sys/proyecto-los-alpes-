@@ -153,3 +153,99 @@ codigo = input(
     if not encontrado:
         print("No se encontró el pedido solicitado.")
 
+# FUNCIÓN DE ORDENAMIENTO POR BURBUJA
+def ordenar_pedidos():
+    print("\n--- PEDIDOS ORDENADOS POR CLIENTE ---")
+
+    if len(pedidos) == 0:
+        print("No existen pedidos registrados.")
+        return
+
+    # COPIAR LA LISTA PARA NO MODIFICAR EL ORIGINAL
+    ordenados = pedidos.copy()
+
+    n = len(ordenados)
+
+    # ALGORITMO DE ORDENAMIENTO BURBUJA
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            nombre1 = ordenados[j]["cliente"].lower()
+            nombre2 = ordenados[j + 1]["cliente"].lower()
+
+            if nombre1 > nombre2:
+                ordenados[j], ordenados[j + 1] = (
+                    ordenados[j + 1],
+                    ordenados[j]
+                )
+
+    # MOSTRAR RESULTADOS
+    for pedido in ordenados:
+        print(
+            f"{pedido['codigo']} | "
+            f"{pedido['cliente']} | "
+            f"{pedido['producto']} | "
+            f"S/ {pedido['total']:.2f}"
+        )
+
+
+# FUNCIÓN PARA CONSULTAR INVENTARIO
+def consultar_inventario():
+    print("\n--- INVENTARIO ACTUAL ---")
+
+    for i in range(len(productos)):
+        print(
+            f"{productos[i]} | "
+            f"Stock: {stock[i]:.2f} kg | "
+            f"Precio: S/ {precios[i]:.2f}/kg"
+        )
+
+
+# FUNCIÓN PARA MOSTRAR RESUMEN
+def mostrar_resumen():
+    print("\n--- RESUMEN DE PEDIDOS ---")
+
+    cantidad_pedidos = len(pedidos)
+    total_acumulado = 0
+
+    for pedido in pedidos:
+        total_acumulado += pedido["total"]
+
+    print(f"Pedidos registrados: {cantidad_pedidos}")
+    print(f"Importe acumulado: S/ {total_acumulado:.2f}")
+
+
+# PROGRAMA PRINCIPAL
+def main():
+
+    while True:
+        mostrar_menu()
+
+        opcion = input("Seleccione una opción: ").strip()
+
+        if opcion == "1":
+            registrar_pedido()
+
+        elif opcion == "2":
+            buscar_pedido()
+
+        elif opcion == "3":
+            ordenar_pedidos()
+
+        elif opcion == "4":
+            consultar_inventario()
+
+        elif opcion == "5":
+            mostrar_resumen()
+
+        elif opcion == "0":
+            print("\nGracias por utilizar el sistema.")
+            print("Quesería Los Alpes")
+            break
+
+        else:
+            print("Error: Seleccione una opción entre 0 y 5.")
+
+
+# INICIO DEL PROGRAMA
+if _name_ == "_main_":
+    main()
