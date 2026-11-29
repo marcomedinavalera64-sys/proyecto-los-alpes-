@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h2>Auditoría</h2>
+  <p class="suave">Historial de cambios: lo más reciente primero.</p>
+  <table>
+    <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Acción</th><th>Detalle</th></tr></thead>
+    <tbody>
+      {% for e in eventos %}
+      <tr><td>{{ e.fecha }}</td><td>{{ e.usuario }}</td><td><span class="accion">{{ e.accion }}</span></td><td>{{ e.detalle }}</td></tr>
+      {% else %}
+      <tr><td colspan="4" class="suave">Todavía no hay movimientos.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

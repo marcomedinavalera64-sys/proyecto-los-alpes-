@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="panel">
+  <h2>Inventario</h2>
+  <table>
+    <thead><tr><th>N.º</th><th>Producto</th><th>Precio/kg</th><th>Stock</th></tr></thead>
+    <tbody>
+      {% for p in productos %}
+      <tr><td>{{ p.id }}</td><td>{{ p.nombre }}</td><td>{{ p.precio|soles }}</td><td>{{ p.stock|kilos }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+<section class="panel">
+  <h2>Reponer stock</h2>
+  <form method="post" class="formulario">
+    <label>Producto
+      <select name="producto_id" required>
+        {% for p in productos %}<option value="{{ p.id }}">{{ p.nombre }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Cantidad (kg) <input name="cantidad" placeholder="5" required></label>
+    <button class="btn">Reponer</button>
+  </form>
+</section>
+{% endblock %}

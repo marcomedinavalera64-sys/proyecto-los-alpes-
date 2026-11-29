@@ -1,0 +1,79 @@
+:root {
+  --fondo: #0c0a07; --panel: #17130c; --panel2: #241d12; --entrada: #1f1a12;
+  --dorado: #f5b82e; --dorado2: #ffc94d; --dorado3: #c98f12;
+  --texto: #f4ecdc; --suave: #a89d88; --oscuro: #1a1204;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+       font-family: "Segoe UI", system-ui, sans-serif; }
+h1 { font-family: Bahnschrift, "Segoe UI", sans-serif; color: var(--dorado); letter-spacing: 1px; }
+h2 { font-family: Bahnschrift, "Segoe UI", sans-serif; margin: 0 0 12px; }
+.suave { color: var(--suave); }
+
+.barra { display: flex; align-items: center; justify-content: space-between; gap: 16px;
+         padding: 12px 22px; background: var(--panel); border-bottom: 2px solid var(--dorado3);
+         flex-wrap: wrap; }
+.marca { font-family: Bahnschrift, sans-serif; font-weight: bold; font-size: 20px; }
+.queso { font-size: 24px; }
+nav { display: flex; gap: 6px; flex-wrap: wrap; }
+nav a { color: var(--suave); text-decoration: none; padding: 8px 14px; border-radius: 8px;
+        font-weight: 600; font-size: 13px; letter-spacing: .5px; }
+nav a:hover { background: var(--panel2); color: var(--dorado); }
+.sesion { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--suave); }
+
+main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 14px; margin-bottom: 18px; }
+.tarjeta { background: var(--panel); border: 1px solid var(--dorado3); border-radius: 14px;
+           padding: 16px; border-top: 5px solid var(--color); }
+.tarjeta span { display: block; font-size: 11px; font-weight: 700; color: var(--suave);
+                letter-spacing: 1px; }
+.tarjeta strong { font-family: Bahnschrift, sans-serif; font-size: 26px; }
+
+.panel { background: var(--panel); border: 1px solid #3a3020; border-radius: 16px;
+         padding: 22px; margin-bottom: 18px; }
+.cabecera { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+.busqueda { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+input, select { background: var(--entrada); color: var(--texto); border: 1px solid var(--dorado3);
+                border-radius: 8px; padding: 9px 11px; font: inherit; min-width: 0; }
+input:focus, select:focus { outline: 2px solid var(--dorado); }
+
+.formulario { display: grid; gap: 12px; max-width: 520px; }
+.formulario label { display: grid; gap: 6px; color: var(--suave); font-weight: 600; }
+.formulario input, .formulario select { color: var(--texto); }
+.acciones { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+
+.btn, .btn-sec, .btn-peligro { display: inline-block; border: 0; border-radius: 10px;
+  padding: 10px 16px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn { background: var(--dorado); color: var(--oscuro); }
+.btn:hover { background: var(--dorado2); }
+.btn-sec { background: var(--panel2); color: var(--dorado); border: 1px solid var(--dorado3); }
+.btn-sec:hover { background: #3a3020; }
+.btn-peligro { background: #5a1f1f; color: #ffb4a8; padding: 6px 12px; font-size: 12px; }
+.btn-peligro:hover { background: #7a2b2b; }
+.btn-ancho { width: 100%; }
+
+.acceso { max-width: 420px; margin: 40px auto; text-align: center; }
+.acceso .formulario { max-width: none; text-align: left; }
+.queso-grande { font-size: 56px; }
+
+table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 10px; }
+th { background: var(--panel2); color: var(--dorado); text-align: left; padding: 10px;
+     font-size: 13px; }
+td { padding: 10px; border-bottom: 1px solid #2e2616; }
+tr.pendiente td { background: #2b2311; }
+tr.entregado td { background: #132317; color: #9fe0a8; }
+.accion { background: var(--dorado); color: var(--oscuro); padding: 3px 9px; border-radius: 999px;
+          font-size: 12px; font-weight: 700; }
+a { color: var(--dorado); }
+
+.aviso { padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; font-weight: 600; }
+.aviso.ok { background: #132317; color: #9fe0a8; border: 1px solid #2f6b3a; }
+.aviso.error { background: #2a1414; color: #ffb4a8; border: 1px solid #7a2b2b; }
+
+@media (max-width: 700px) {
+  .barra { flex-direction: column; align-items: flex-start; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
